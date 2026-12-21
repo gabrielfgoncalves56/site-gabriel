@@ -105,64 +105,6 @@
     }
   ];
 
-  /* ---------- Mockups realistas: site, perfil no Google e anúncio no Instagram ---------- */
-  function photo(n, alt) { return '<img loading="lazy" src="assets/demo/' + n + '.jpg" alt="' + (alt || '') + '">'; }
-  var svg = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
-  var HEART = svg('<path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.7 4.5 6.8 4.5c2 0 3.700 1.100 5.200 3 1.500-1.900 3.200-3 5.200-3 3.100 0 5.200 2.800 4 6.2C19.5 15.400 12 20 12 20z"/>');
-  var COMM = svg('<path d="M20.500 11.500a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.600-4.200A8.500 8.500 0 1 1 20.500 11.500z"/>');
-  var SEND = svg('<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>');
-  var SAVE = svg('<path d="M6 3.500h12v17l-6-4.500-6 4.500z"/>');
-  function real(c) {
-    return '<div class="rm rm-site"><div class="mk-bar"><i></i><i></i><i></i><span>' + c.url + '</span></div>' +
-      '<div class="rs-nav"><b>' + c.nome + '</b><span>' + c.menu.join('</span><span>') + '</span></div>' +
-      '<div class="rs-hero">' + photo(c.capa, c.titulo) + '<div><strong>' + c.titulo + '</strong><small>' + c.sub + '</small><em>' + c.cta + '</em></div></div>' +
-      '<div class="rs-items">' + c.itens.map(function (i) { return '<figure>' + photo(i[0], i[1]) + '<figcaption>' + i[1] + '</figcaption></figure>'; }).join('') + '</div></div>' +
-
-      '<div class="rm rm-g"><div class="rg-photos">' + c.galeria.map(function (g) { return photo(g); }).join('') + '</div>' +
-      '<div class="rg-body"><b>' + c.nome + '</b>' + stars + '<small>' + c.cat + ' · Anápolis, GO</small>' +
-      '<div class="rg-actions"><span>' + ic('phone') + 'Ligar</span><span>' + ic('route') + 'Rotas</span><span>' + ic('globe') + 'Site</span><span>' + ic('share') + 'Enviar</span></div>' +
-      '<div class="rg-tabs"><span class="on">Visão geral</span><span>Avaliações</span><span>Fotos</span></div>' +
-      '<p>' + ic('pin') + 'Centro, Anápolis – GO</p><p><i>Aberto</i> · ' + c.horario + '</p><p>' + ic('globe') + c.url + '</p></div></div>' +
-
-      '<div class="rm rm-ig"><div class="ig-head"><span class="av">' + photo(c.galeria[0]) + '</span><div><b>' + c.user + '</b><small>Patrocinado</small></div><i>···</i></div>' +
-      '<div class="ig-img ad" style="--ad:' + c.promo.cor + ';--ad2:' + c.promo.cor2 + '">' + photo(c.anuncio, c.promo.titulo) +
-      '<div class="ad-art"><span class="ad-tag">' + c.promo.tag + '</span><span class="ad-seal"><b>' + c.promo.selo + '</b><small>' + c.promo.seloSub + '</small></span>' +
-      '<div class="ad-txt"><strong>' + c.promo.titulo + '</strong><em>' + c.promo.oferta + '</em><span>' + c.promo.prazo + '</span></div>' +
-      '<i class="ad-note">Oferta fictícia</i></div></div>' +
-      '<div class="ig-cta">' + c.botao + ic('arrow') + '</div>' +
-      '<div class="ig-icons">' + HEART + COMM + SEND + SAVE + '</div>' +
-      '<p class="ig-cap"><b>' + c.user + '</b> ' + c.legenda + '</p></div>';
-  }
-  var BASE = [
-    { nome: 'Restaurante Exemplo', p: 'rest', url: 'seurestaurante.com.br', menu: ['Cardápio', 'Reservas', 'Contato'], cat: 'Restaurante', horario: 'fecha às 23h',
-      titulo: 'Sabor que faz voltar', sub: 'Pratos feitos na hora para almoço e jantar.', cta: 'Reservar pelo WhatsApp', itens: ['Peixes', 'Massas', 'Saladas'],
-      user: 'restaurante.exemplo', chamada: 'Jantar especial hoje', botao: 'Enviar mensagem', legenda: 'Chame quem você gosta e reserve sua mesa.' },
-    { nome: 'Clínica Exemplo', p: 'clin', url: 'suaclinica.com.br', menu: ['Especialidades', 'Equipe', 'Contato'], cat: 'Clínica odontológica', horario: 'fecha às 18h',
-      titulo: 'Seu sorriso em boas mãos', sub: 'Atendimento com hora marcada e sem complicação.', cta: 'Agendar pelo WhatsApp', itens: ['Diagnóstico', 'Atendimento', 'Estrutura'],
-      user: 'clinica.exemplo', chamada: 'Agende sua avaliação', botao: 'Enviar mensagem', legenda: 'Cuide do seu sorriso. Fale com a nossa equipe.' },
-    { nome: 'Loja Exemplo', p: 'loja', url: 'sualoja.com.br', menu: ['Catálogo', 'Novidades', 'Contato'], cat: 'Loja de roupas', horario: 'fecha às 19h',
-      titulo: 'Coleção nova na loja', sub: 'Veja o catálogo e peça direto no WhatsApp.', cta: 'Ver catálogo', itens: ['Camisetas', 'Básicos', 'Tricôs'],
-      user: 'loja.exemplo', chamada: 'Novidades da semana', botao: 'Comprar pelo WhatsApp', legenda: 'Peças novas chegaram. Venha conferir.' },
-    { nome: 'Oficina Exemplo', p: 'ofi', url: 'suaoficina.com.br', menu: ['Serviços', 'Orçamento', 'Contato'], cat: 'Oficina mecânica', horario: 'fecha às 18h',
-      titulo: 'Seu carro pronto para rodar', sub: 'Orçamento rápido e serviço com transparência.', cta: 'Pedir orçamento', itens: ['Motor', 'Troca de óleo', 'Revisão'],
-      user: 'oficina.exemplo', chamada: 'Revisão antes da viagem', botao: 'Pedir orçamento', legenda: 'Agende a revisão e viaje tranquilo.' }
-  ];
-  var PROMOS = [
-    { cor: '#c4161c', cor2: '#ffd23f', tag: 'Toda quarta', titulo: 'Massa em dobro', oferta: 'Peça 1, leve 2', prazo: 'No jantar, das 18h às 22h', selo: '2x1', seloSub: 'massas' },
-    { cor: '#0b6e79', cor2: '#c9f4f0', tag: 'Mês do sorriso', titulo: 'Check-up completo', oferta: 'Agenda aberta nesta semana', prazo: 'Horários limitados', selo: '10', seloSub: 'vagas' },
-    { cor: '#14151a', cor2: '#ffd400', tag: 'Semana de ofertas', titulo: 'Liquida coleção', oferta: 'Peças selecionadas', prazo: 'Só até sábado', selo: '40%', seloSub: 'OFF' },
-    { cor: '#e85d04', cor2: '#fff3d6', tag: 'Vai viajar?', titulo: 'Revisão de férias', oferta: 'Óleo + 20 itens: R$ 149', prazo: 'Agende pelo WhatsApp', selo: '149', seloSub: 'reais' }
-  ];
-  BASE.forEach(function (c, i) { c.promo = PROMOS[i]; });
-  BASE.forEach(function (c, i) {
-    var itens = c.itens.map(function (nome, k) { return [c.p + '-' + (k + 1), nome]; });
-    c.capa = c.p + '-capa'; c.anuncio = c.p + '-ad'; c.galeria = [c.p + '-ad', c.p + '-1', c.p + '-capa']; c.itens = itens;
-    if (c.p === 'rest') c.anuncio = 'rest-2';
-    DEMOS[i].real = true;
-    DEMOS[i].html = function () { return real(c); };
-  });
-  DEMOS[3].titulo = 'Prestador de serviços: da busca direto para o orçamento';
-
   var tabs = $('#demo-tabs'), panels = $('#demo-panels');
   DEMOS.forEach(function (d, i) {
     var t = document.createElement('button');
@@ -181,7 +123,7 @@
       '<h4 class="recebe">O que você recebe</h4>' +
       '<ul>' + d.itens.map(function (it) { return '<li>' + ic('check') + it + '</li>'; }).join('') + '</ul>' +
       '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(d.wa) + '">' + ic('wa') + 'Quero algo assim</a></div>' +
-      '<div class="' + (d.real ? 'real' : 'mocks') + '" style="--tone:' + d.tone[0] + ';--tone2:' + d.tone[1] + '" aria-label="Composição ilustrativa">' + d.html() + '</div>';
+      '<div class="mocks" style="--tone:' + d.tone[0] + ';--tone2:' + d.tone[1] + '" aria-label="Composição ilustrativa">' + d.html() + '</div>';
     panels.appendChild(p);
   });
   /* ---------- Piloto: Restaurante como história em 3 telas ---------- */
@@ -215,6 +157,65 @@
       var chat = p.querySelector('.na-chat');
       new IntersectionObserver(function (es) { es.forEach(function (e) { chat.classList.toggle('play', e.isIntersecting); }); }, { threshold: .5 }).observe(chat);
     } else p.querySelector('.na-chat').classList.add('play');
+  })();
+
+  /* ---------- Histórias em 3 telas: Clínica, Loja e Prestador ---------- */
+  (function () {
+    var img = function (n, a) { return '<img loading="lazy" src="assets/demo/' + n + '.jpg" alt="' + (a || '') + '">'; };
+    var st = '<div class="stars">' + [1, 2, 3, 4, 5].map(function () { return ic('star'); }).join('') + '</div>';
+    var av = function (s) { return '<span class="na-av">' + s + '</span>'; };
+    var busca = function (q) { return '<div class="na-search">' + ic('search') + q + '</div>'; };
+    var chat = function (ini, nome, msgs) {
+      return '<div class="na-zh">' + av(ini) + '<div><b>' + nome + '</b><small>online</small></div></div><div class="na-chat">' +
+        msgs.map(function (x) { return '<p' + (x[0] ? ' class="me"' : '') + '>' + x[1] + '</p>'; }).join('') + '</div>';
+    };
+    var review = function (nome, texto) { return '<div class="rv-card"><span>' + nome.charAt(0) + '</span><div><b>' + nome + '</b>' + st + '<p>' + texto + '</p></div></div>'; };
+    var outros = function (a, b) { return '<div class="sr-other"><b>' + a + '</b><small>Poucas informações</small></div><div class="sr-other"><b>' + b + '</b><small>Sem fotos</small></div>'; };
+
+    var HIST = [
+      { i: 1, cls: 'th-clin', logo: 'Lumi', sub: 'odontologia', ini: 'Lu', frase: 'Quem procura um dentista escolhe quem inspira confiança.',
+        cta: 'Quero isso na minha clínica', msg: 'Olá, Gabriel! Quero o perfil da minha clínica em destaque no Google.',
+        steps: [
+          ['Pesquisou no Google', 'Sua clínica aparece em destaque.', 'gg',
+            busca('dentista perto de mim') + '<div class="sr-hero">' + img('clin-capa', 'Consultório') + '</div><div class="sr-top"><b>Lumi Odontologia</b><div class="sr-nota"><strong>4,9</strong>' + st + '<small>(238)</small></div><small>Dentista · Anápolis</small><p><i>Aberto agora</i> · fecha às 18h</p></div>' + outros('Outra clínica', 'Outro consultório')],
+          ['Leu as avaliações', 'Muitas notas boas decidem a escolha.', 'gg',
+            '<div class="rv-head"><b>Lumi Odontologia</b><div class="sr-nota"><strong>4,9</strong>' + st + '</div><small>238 avaliações</small></div>' +
+            review('Ana P.', 'Atendimento excelente e explicação clara.') + review('Marcos T.', 'Ambiente limpo e sem demora.') + review('Júlia R.', 'Perdi o medo de dentista!')],
+          ['Agendou a consulta', 'O contato chega no WhatsApp.', 'wz', chat('Lu', 'Lumi Odontologia', [[1, 'Vi vocês no Google. Tem horário essa semana?'], [0, 'Temos quinta às 15h. Pode ser?'], [1, 'Pode sim!'], [0, 'Agendado ✅<br>Até quinta!']])]
+        ] },
+      { i: 2, cls: 'th-loja', logo: 'BRISA', sub: 'moda', ini: 'Br', frase: 'Sua vitrine aberta no celular do cliente, o dia inteiro.',
+        cta: 'Quero isso na minha loja', msg: 'Olá, Gabriel! Quero anúncio e catálogo online para a minha loja.',
+        steps: [
+          ['Viu o anúncio', 'A oferta chama a atenção.', 'ig',
+            '<div class="na-top">' + av('Br') + '<div><b>brisa.moda</b><small>Patrocinado</small></div></div><div class="na-art">' + img('loja-ad', 'Cliente com sacolas') + '<div><i>Semana de ofertas</i><strong>até 40% OFF</strong><em>Só até sábado · oferta fictícia</em></div></div><div class="na-cta">Ver catálogo' + ic('arrow') + '</div><p class="na-leg"><b>brisa.moda</b> Coleção nova com preço de liquidação.</p>'],
+          ['Entrou no site', 'O catálogo abre pronto para escolher.', 'st',
+            '<div class="ph-url">brisamoda.com.br</div><div class="st-nav"><b>BRISA</b><span>Catálogo</span></div><div class="st-banner">' + img('loja-capa', 'Loja') + '<strong>Nova coleção</strong></div><div class="st-grid"><figure>' + img('loja-1') + '<figcaption>Camisetas<b>R$ 59</b></figcaption></figure><figure>' + img('loja-3') + '<figcaption>Calças<b>R$ 129</b></figcaption></figure><figure>' + img('loja-2') + '<figcaption>Tricôs<b>R$ 149</b></figcaption></figure><figure>' + img('loja-capa') + '<figcaption>Jaquetas<b>R$ 189</b></figcaption></figure></div>'],
+          ['Fez o pedido', 'Direto no WhatsApp da loja.', 'wz', chat('Br', 'Brisa Moda', [[1, 'Oi! Quero o tricô do site, tamanho M.'], [0, 'Temos! Reservo para você?'], [1, 'Sim, busco hoje.'], [0, 'Separado ✅<br>Te esperamos!']])]
+        ] },
+      { i: 3, cls: 'th-ofi', logo: 'TORQUE', sub: 'centro automotivo', ini: 'TQ', frase: 'Quando o carro dá problema, vence quem aparece primeiro.',
+        cta: 'Quero isso no meu negócio', msg: 'Olá, Gabriel! Quero meu site aparecendo nas buscas do Google.',
+        steps: [
+          ['Pesquisou no Google', 'Seu site aparece em primeiro.', 'gg',
+            busca('oficina mecânica em anápolis') + '<div class="seo first"><span class="seo-pos">1º</span><div class="seo-url">' + av('TQ') + '<div><b>Torque</b><small>torqueauto.com.br</small></div></div><h4>Torque Centro Automotivo | Oficina em Anápolis</h4><p>Revisão, motor e troca de óleo. Orçamento rápido pelo WhatsApp.</p><div class="seo-links"><span>Orçamento</span><span>Serviços</span></div></div>' +
+            '<div class="seo"><small>outraoficina.com</small><h4>Outra oficina</h4><p>Página desatualizada.</p></div><div class="seo"><small>listadeoficinas.com</small><h4>Lista de oficinas da região</h4><p>Telefones e endereços.</p></div>'],
+          ['Abriu o site', 'Serviços claros e botão de orçamento.', 'st',
+            '<div class="ph-url">torqueauto.com.br</div><div class="st-nav"><b>TORQUE</b><span>Orçamento</span></div><div class="st-hero">' + img('ofi-capa', 'Mecânico') + '<div><strong>Seu carro pronto para rodar</strong><em>Pedir orçamento</em></div></div><div class="st-list"><figure>' + img('ofi-1') + '<figcaption>Motor</figcaption></figure><figure>' + img('ofi-2') + '<figcaption>Troca de óleo</figcaption></figure><figure>' + img('ofi-3') + '<figcaption>Revisão</figcaption></figure></div>'],
+          ['Pediu o orçamento', 'Com foto, pelo WhatsApp.', 'wz', chat('TQ', 'Torque Auto', [[1, '<span class="ft">' + img('ofi-ad', 'Foto do carro') + '</span>Está fazendo um barulho. Podem ver?'], [0, 'Podemos sim. Amanhã às 8h?'], [1, 'Fechado.'], [0, 'Horário marcado ✅']])]
+        ] }
+    ];
+
+    HIST.forEach(function (h) {
+      var p = panels.children[h.i]; if (!p) return;
+      p.className = 'demo-panel na ' + h.cls;
+      p.innerHTML = '<div class="na-head"><span class="badge">Exemplo demonstrativo · marca e avaliações fictícias</span><div class="na-logo">' + h.logo + '<small>' + h.sub + '</small></div><p>' + h.frase + '</p></div>' +
+        '<ol class="na-track">' + h.steps.map(function (s, k) {
+          return '<li class="na-step"><div class="na-cap"><b>' + (k + 1) + '</b><div><strong>' + s[0] + '</strong><span>' + s[1] + '</span></div></div><div class="na-phone"><div class="na-screen ' + s[2] + '">' + s[3] + '</div></div></li>';
+        }).join('') + '</ol><p class="na-hint">Arraste para o lado →</p>' +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(h.msg) + '">' + ic('wa') + h.cta + '</a>';
+      var c = p.querySelector('.na-chat');
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { c.classList.toggle('play', e.isIntersecting); }); }, { threshold: .5 }).observe(c);
+      else c.classList.add('play');
+    });
   })();
 
   function select(n) {
