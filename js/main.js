@@ -184,6 +184,39 @@
       '<div class="' + (d.real ? 'real' : 'mocks') + '" style="--tone:' + d.tone[0] + ';--tone2:' + d.tone[1] + '" aria-label="Composição ilustrativa">' + d.html() + '</div>';
     panels.appendChild(p);
   });
+  /* ---------- Piloto: Restaurante como história em 3 telas ---------- */
+  (function () {
+    var p = panels.children[0]; if (!p) return;
+    var img = function (n, a) { return '<img loading="lazy" src="assets/demo/' + n + '.jpg" alt="' + (a || '') + '">'; };
+    var st = [1, 2, 3, 4, 5].map(function () { return ic('star'); }).join('');
+    var tela = function (n, titulo, frase, cls, html) {
+      return '<li class="na-step"><div class="na-cap"><b>' + n + '</b><div><strong>' + titulo + '</strong><span>' + frase + '</span></div></div>' +
+        '<div class="na-phone"><div class="na-screen ' + cls + '">' + html + '</div></div></li>';
+    };
+    var anuncio = '<div class="na-top"><span class="na-av">NA</span><div><b>nonnaaurora</b><small>Patrocinado</small></div></div>' +
+      '<div class="na-art">' + img('rest-2', 'Prato de massa') + '<div><i>Quinta-feira é</i><strong>Noite da Massa</strong><em>Peça uma, a segunda é nossa</em></div></div>' +
+      '<div class="na-cta">Reservar mesa' + ic('arrow') + '</div><p class="na-leg"><b>nonnaaurora</b> Massa fresca e mesa posta. Vem hoje?</p>';
+    var google = '<div class="na-search">' + ic('search') + 'restaurante italiano perto de mim</div>' +
+      '<div class="na-photos">' + img('rest-capa', 'Salão') + img('rest-1', 'Prato') + img('rest-3', 'Salada') + '</div>' +
+      '<div class="na-info"><b>Nonna Aurora</b><div class="stars">' + st + '</div><small>Cozinha italiana · Anápolis</small><p><i>Aberto agora</i> · fecha às 23h</p>' +
+      '<div class="na-actions"><span>' + ic('phone') + 'Ligar</span><span>' + ic('route') + 'Rotas</span><span>' + ic('globe') + 'Cardápio</span></div></div>';
+    var zap = '<div class="na-zh"><span class="na-av">NA</span><div><b>Nonna Aurora</b><small>online</small></div></div>' +
+      '<div class="na-chat"><p class="me">Oi! Vi o anúncio. Tem mesa para 4 hoje?</p><p>Temos sim! Às 20h fica bom?</p><p class="me">Perfeito.</p><p>Mesa reservada ✅<br>Esperamos vocês!</p></div>';
+    p.className = 'demo-panel na';
+    p.innerHTML = '<div class="na-head"><span class="badge">Exemplo demonstrativo · marca fictícia</span>' +
+      '<div class="na-logo">Nonna Aurora<small>cucina italiana</small></div><p>Da vontade de comer à mesa reservada, em três toques.</p></div>' +
+      '<ol class="na-track">' +
+      tela(1, 'Viu o anúncio', 'A oferta aparece no Instagram.', 'ig', anuncio) +
+      tela(2, 'Conferiu no Google', 'Fotos, nota e horário passam confiança.', 'gg', google) +
+      tela(3, 'Reservou a mesa', 'A conversa começa no WhatsApp.', 'wz', zap) +
+      '</ol><p class="na-hint">Arraste para o lado →</p>' +
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent('Olá, Gabriel! Quero esse caminho até o cliente para o meu restaurante.') + '">' + ic('wa') + 'Quero isso no meu restaurante</a>';
+    if ('IntersectionObserver' in window) {
+      var chat = p.querySelector('.na-chat');
+      new IntersectionObserver(function (es) { es.forEach(function (e) { chat.classList.toggle('play', e.isIntersecting); }); }, { threshold: .5 }).observe(chat);
+    } else p.querySelector('.na-chat').classList.add('play');
+  })();
+
   function select(n) {
     $$('.tab', tabs).forEach(function (t, i) { t.setAttribute('aria-selected', i === n); });
     $$('.demo-panel', panels).forEach(function (p, i) { p.hidden = i !== n; });
