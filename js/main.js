@@ -125,7 +125,10 @@
       '<p>' + ic('pin') + 'Centro, Anápolis – GO</p><p><i>Aberto</i> · ' + c.horario + '</p><p>' + ic('globe') + c.url + '</p></div></div>' +
 
       '<div class="rm rm-ig"><div class="ig-head"><span class="av">' + photo(c.galeria[0]) + '</span><div><b>' + c.user + '</b><small>Patrocinado</small></div><i>···</i></div>' +
-      '<div class="ig-img">' + photo(c.anuncio, c.chamada) + '<span>' + c.chamada + '</span></div>' +
+      '<div class="ig-img ad" style="--ad:' + c.promo.cor + ';--ad2:' + c.promo.cor2 + '">' + photo(c.anuncio, c.promo.titulo) +
+      '<div class="ad-art"><span class="ad-tag">' + c.promo.tag + '</span><span class="ad-seal"><b>' + c.promo.selo + '</b><small>' + c.promo.seloSub + '</small></span>' +
+      '<div class="ad-txt"><strong>' + c.promo.titulo + '</strong><em>' + c.promo.oferta + '</em><span>' + c.promo.prazo + '</span></div>' +
+      '<i class="ad-note">Oferta fictícia</i></div></div>' +
       '<div class="ig-cta">' + c.botao + ic('arrow') + '</div>' +
       '<div class="ig-icons">' + HEART + COMM + SEND + SAVE + '</div>' +
       '<p class="ig-cap"><b>' + c.user + '</b> ' + c.legenda + '</p></div>';
@@ -144,9 +147,17 @@
       titulo: 'Seu carro pronto para rodar', sub: 'Orçamento rápido e serviço com transparência.', cta: 'Pedir orçamento', itens: ['Motor', 'Troca de óleo', 'Revisão'],
       user: 'oficina.exemplo', chamada: 'Revisão antes da viagem', botao: 'Pedir orçamento', legenda: 'Agende a revisão e viaje tranquilo.' }
   ];
+  var PROMOS = [
+    { cor: '#c4161c', cor2: '#ffd23f', tag: 'Toda quarta', titulo: 'Massa em dobro', oferta: 'Peça 1, leve 2', prazo: 'No jantar, das 18h às 22h', selo: '2x1', seloSub: 'massas' },
+    { cor: '#0b6e79', cor2: '#c9f4f0', tag: 'Mês do sorriso', titulo: 'Check-up completo', oferta: 'Agenda aberta nesta semana', prazo: 'Horários limitados', selo: '10', seloSub: 'vagas' },
+    { cor: '#14151a', cor2: '#ffd400', tag: 'Semana de ofertas', titulo: 'Liquida coleção', oferta: 'Peças selecionadas', prazo: 'Só até sábado', selo: '40%', seloSub: 'OFF' },
+    { cor: '#e85d04', cor2: '#fff3d6', tag: 'Vai viajar?', titulo: 'Revisão de férias', oferta: 'Óleo + 20 itens: R$ 149', prazo: 'Agende pelo WhatsApp', selo: '149', seloSub: 'reais' }
+  ];
+  BASE.forEach(function (c, i) { c.promo = PROMOS[i]; });
   BASE.forEach(function (c, i) {
     var itens = c.itens.map(function (nome, k) { return [c.p + '-' + (k + 1), nome]; });
     c.capa = c.p + '-capa'; c.anuncio = c.p + '-ad'; c.galeria = [c.p + '-ad', c.p + '-1', c.p + '-capa']; c.itens = itens;
+    if (c.p === 'rest') c.anuncio = 'rest-2';
     DEMOS[i].real = true;
     DEMOS[i].html = function () { return real(c); };
   });

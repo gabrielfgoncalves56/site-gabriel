@@ -634,3 +634,16 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
 .ig-icons svg:last-child{margin-left:auto}
 .ig-cap{font-size:.66rem;padding:2px 12px 12px;line-height:1.4}
 @media(max-width:560px){.real{grid-template-columns:1fr}.rm-g,.rm-ig{width:100%;max-width:340px;justify-self:center}.rg-photos{grid-template-rows:80px 80px}}
+
+/* criativo promocional do anúncio */
+.ig-img.ad{container-type:inline-size;overflow:hidden}
+.ad-art{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 22%,transparent 38%,var(--ad) 80%)}
+.ad-tag{position:absolute;left:5cqw;top:5cqw;background:var(--ad2);color:var(--ad);font-size:4.2cqw;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:1.8cqw 3.6cqw}
+.ad-seal{position:absolute;right:5cqw;top:14cqw;width:27cqw;height:27cqw;border-radius:50%;background:var(--ad);color:#fff;border:1cqw solid var(--ad2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transform:rotate(-10deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ad-seal b{font-size:10cqw;font-weight:900;letter-spacing:-.03em}
+.ad-seal small{font-size:3.8cqw;font-weight:800;text-transform:uppercase}
+.ad-txt{position:absolute;left:5cqw;right:5cqw;bottom:8cqw;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:2.2cqw}
+.ad-txt strong{font-size:12.5cqw;line-height:.95;font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+.ad-txt em{font-style:normal;font-size:5.4cqw;font-weight:800;background:var(--ad2);color:#111;padding:1.4cqw 2.6cqw;border-radius:1.6cqw}
+.ad-txt span{font-size:4cqw;font-weight:600;opacity:.95}
+.ad-note{position:absolute;right:3cqw;bottom:2cqw;font-style:normal;font-size:2.8cqw;color:#fff;opacity:.75}
