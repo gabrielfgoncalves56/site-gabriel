@@ -229,61 +229,19 @@
     if (e.key === 'ArrowLeft') { all[(i + all.length - 1) % all.length].focus(); all[(i + all.length - 1) % all.length].click(); }
   });
 
-  /* ---------- Portfólio ---------- */
-  var grid = $('#grid'), filters = $('#filters'), cur = 'todos';
-  function catName(id) { var c = window.CATEGORIAS.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : id; }
-  function mock(t) {
-    var m = {
-      site: '<div class="pm"><i class="h"></i><i class="l"></i><i class="l s"></i><i class="b"></i></div>',
-      marca: '<div class="pm marca"><div class="lg">G</div><div class="sw"><i style="background:#111318"></i><i style="background:#1f45f5"></i><i style="background:#e3e1da"></i></div></div>',
-      campanha: '<div class="pm camp"><div class="bars"><i style="height:30%"></i><i style="height:46%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:100%"></i></div></div>',
-      video: '<div class="pm vid"><i class="v">' + ic('play') + '</i></div>',
-      perfil: '<div class="pm"><i class="h"></i><i class="l"></i><div class="stars" style="margin:0">' + [1, 2, 3, 4, 5].map(function () { return ic('star'); }).join('') + '</div><i class="l s"></i></div>',
-      nfc: '<div class="pm nfc">' + QR + '<div class="sw" style="color:var(--accent)">' + ic('nfc', '') + '</div></div>'
-    };
-    return m[t] || m.site;
-  }
-  function render() {
-    grid.innerHTML = '';
-    window.PROJETOS.filter(function (p) { return cur === 'todos' || p.categoria === cur; }).forEach(function (p) {
-      var el = document.createElement('article');
-      el.className = 'proj';
-      var img = p.imagem ? '<img loading="lazy" src="' + p.imagem + '" alt="' + p.nome + '">' : mock(p.mockup);
-      el.innerHTML = '<div class="proj-img">' + img + '</div><div class="proj-body"><span class="proj-cat">' + catName(p.categoria) + '</span><h3>' + p.nome + '</h3><p>' + p.descricao + '</p>' +
-        (p.link ? '<a class="view" href="' + p.link + '" target="_blank" rel="noopener">Visualizar ' + ic('arrow') + '</a>' : '') +
-        (p.demo ? '<span class="demo-tag">Demonstração conceitual</span>' : '') + '</div>';
-      grid.appendChild(el);
-    });
-    var inv = document.createElement('article');
-    inv.className = 'proj invite';
-    inv.innerHTML = '<div class="proj-body"><span class="proj-cat">Próximo case</span><h3>O próximo projeto pode ser o seu</h3><p>Me conte o que sua empresa precisa e eu monto uma proposta sob medida.</p>' +
-      '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + window.waLink('portfolio') + '">' + ic('wa') + 'Pedir proposta</a></div>';
-    grid.appendChild(inv);
-  }
-  window.CATEGORIAS.forEach(function (c) {
-    var b = document.createElement('button');
-    b.className = 'filter'; b.type = 'button'; b.textContent = c.nome; b.setAttribute('aria-pressed', c.id === cur);
-    b.addEventListener('click', function () {
-      cur = c.id; render();
-      $$('.filter', filters).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    });
-    filters.appendChild(b);
-  });
-  render();
-
-
   /* ---------- Trilha: visuais de cada passo ---------- */
   (function () {
     var M = window.MOSTRUARIO || [];
     var starsH = [1, 2, 3, 4, 5].map(function () { return ic('star'); }).join('');
+    var vimg = function (n) { return '<img loading="lazy" src="assets/demo/' + n + '.jpg" alt="">'; };
     var vis = {
       plaquinha: '<img class="pl" loading="lazy" src="assets/plaquinha-azul.webp" alt="Placa de avaliação para o Google">',
-      perfil: '<div class="bv-perfil"><div class="gcard"><div class="lg">VC</div><div><b>Sua Empresa</b><div class="stars">' + starsH + '</div></div></div><div class="pchips"><span class="chip on">' + ic('phone') + 'Ligar</span><span class="chip">' + ic('route') + 'Rotas</span><span class="chip">' + ic('globe') + 'Site</span></div></div>',
+      perfil: '<div class="vr-g"><div class="vr-ph">' + vimg('loja-capa') + vimg('loja-1') + vimg('loja-3') + '</div><div class="vr-gb"><b>Sua Empresa</b><div class="vr-nota"><strong>4,9</strong><div class="stars">' + starsH + '</div><small>(128)</small></div><small>Loja · Anápolis, GO</small><div class="vr-act"><span>' + ic('phone') + 'Ligar</span><span>' + ic('route') + 'Rotas</span><span>' + ic('globe') + 'Site</span></div><p><i>Aberto</i> · fecha às 19h</p></div></div>',
       reel: '<div class="reelwrap" data-split="10"><video muted loop playsinline preload="metadata" poster="assets/video/captacao-v4.jpg" aria-label="Captação de fotos e vídeos no local e o resultado final"><source src="assets/video/captacao-v4.mp4" type="video/mp4"></video><span class="phase">Captação</span></div>',
       video: '<div class="bv-video"><div class="ph9">' + ic('play') + '</div><i class="prog"></i><span class="chipx">Reels</span></div>',
       foto: '<div class="bv-foto"><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><i class="flash"></i></div>',
-      site: '<div class="bv-site"><div class="bar"><i></i><i></i><i></i></div><div class="view"><div class="inner"><div class="hero2"><b></b><u></u><span></span></div><div class="row3"><i></i><i></i><i></i></div><div class="row3"><i></i><i></i><i></i></div></div></div></div>',
-      google: '<div class="bv-google"><div class="gcard"><div class="lg">VC</div><div><b>Sua Empresa</b><div class="stars">' + starsH + '</div></div></div><div class="bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:100%"></i></div></div>',
+      site: '<div class="vr-s"><div class="vr-url"><i></i><i></i><i></i><span>suaempresa.com.br</span></div><div class="vr-nav"><b>Sua Empresa</b><span>Catálogo</span><span>Contato</span></div><div class="vr-hero">' + vimg('loja-capa') + '<div><strong>Coleção nova na loja</strong><em>Pedir pelo WhatsApp</em></div></div><div class="vr-items"><figure>' + vimg('loja-1') + '<figcaption>Camisetas</figcaption></figure><figure>' + vimg('loja-3') + '<figcaption>Calças</figcaption></figure><figure>' + vimg('loja-2') + '<figcaption>Tricôs</figcaption></figure></div></div>',
+      google: '<div class="vr-ads"><div class="vr-ig"><div class="vr-igh"><span>SE</span><div><b>suaempresa</b><small>Patrocinado</small></div></div><div class="vr-art">' + vimg('rest-2') + '<div><i>Semana especial</i><strong>Massa em dobro</strong><em>Oferta fictícia</em></div></div><div class="vr-cta">Enviar mensagem' + ic('arrow') + '</div></div><div class="vr-msgs"><p>Oi! Vi o anúncio.</p><p>Ainda tem a oferta?</p><p>Quero reservar.</p></div></div>',
       tudo: '<div class="bv-tudo"><span>' + ic('star') + 'Avaliações</span><span>' + ic('pin') + 'Perfil</span><span>' + ic('cam') + 'Conteúdo</span><span>' + ic('ads') + 'Anúncios</span><span>' + ic('site') + 'Site</span></div>'
     };
     $$('.step-vis').forEach(function (el) {
