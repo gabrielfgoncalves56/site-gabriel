@@ -987,3 +987,12 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
 .wb-res .wb-call{font-family:Georgia,serif;font-style:italic}
 .wb-res .wb-foot{background:#130a0c}
 @media(max-width:420px){.wsh-view{height:340px}.wsh-tabs button{font-size:.6rem;padding:5px 8px}}
+
+/* ===== blocos da trilha com altura parecida ===== */
+.step-vis:has(.gmb),.step-vis:has(.ads),.step-vis:has(.wsh){min-height:0;padding:32px 10px 10px}
+.step-vis .vr-ig.ads{zoom:.78}
+.step-vis .gmb{zoom:.69}
+.wsh-view{height:262px}
+.wsh{gap:7px}
+.sc-body .feat{margin:2px 0 8px;gap:4px}
+@media(max-width:420px){.wsh-view{height:270px}.step-vis .vr-ig.ads{zoom:.86}.step-vis .gmb{zoom:.76}}
