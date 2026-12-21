@@ -879,3 +879,17 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
 .ax-dots{display:flex;justify-content:center;gap:6px;padding:9px}
 .ax-dots button{width:7px;height:7px;border-radius:50%;background:#cfd1d4;padding:0;transition:.3s}
 .ax-dots button.on{background:#0095f6;width:18px;border-radius:4px}
+
+/* ===== trilha compacta ===== */
+.step-vis:has(.vr-g),.step-vis:has(.vr-s),.step-vis:has(.vr-ads),.step-vis:has(.gmb),.step-vis:has(.ads),.step-vis.reel{min-height:0;padding:34px 12px 12px}
+.step-vis.reel{padding:12px}
+.vr-ig.ads{width:min(236px,100%)}
+.vr-ig.ads .vr-igh{padding:6px 8px}
+.vr-ig.ads .ax-dots{padding:6px}
+.gmb{zoom:.8}
+.vr-s{zoom:.86}
+.reelwrap{height:270px}
+.sc-body{padding:18px 22px;gap:6px}
+.sc-body details{margin:0 0 4px}
+.track{gap:16px}
+@media(max-width:760px){.sc-body{padding:14px 16px}.reelwrap{height:260px}.track{gap:14px}}
