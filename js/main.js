@@ -449,7 +449,7 @@
     stop();
     if(still||!vis) return;
     var page=pages[i].firstElementChild, dist=Math.max(0,page.offsetHeight-view.clientHeight);
-    anim=page.animate([{transform:'translateY(0)',offset:0},{transform:'translateY(0)',offset:.12},{transform:'translateY(-'+dist+'px)',offset:.9},{transform:'translateY(-'+dist+'px)',offset:1}],{duration:Math.max(6000,dist*22),easing:'ease-in-out',fill:'forwards'});
+    anim=page.animate([{transform:'translateY(0)',offset:0},{transform:'translateY(-'+dist+'px)',offset:.9},{transform:'translateY(-'+dist+'px)',offset:1}],{delay:1000,duration:Math.max(6000,dist*22),easing:'linear',fill:'both'});
     anim.onfinish=function(){ timer=setTimeout(function(){ show((i+1)%pages.length); },500); };
   }
   function show(n){
