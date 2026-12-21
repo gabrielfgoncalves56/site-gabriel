@@ -105,6 +105,47 @@
     }
   ];
 
+  /* ---------- Mockups realistas: site, perfil no Google e anúncio no Instagram ---------- */
+  function photo(n, alt) { return '<img loading="lazy" src="assets/demo/' + n + '.jpg" alt="' + (alt || '') + '">'; }
+  var svg = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+  var HEART = svg('<path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.7 4.5 6.8 4.5c2 0 3.700 1.100 5.200 3 1.500-1.900 3.200-3 5.200-3 3.100 0 5.200 2.800 4 6.2C19.5 15.400 12 20 12 20z"/>');
+  var COMM = svg('<path d="M20.500 11.500a8.500 8.500 0 0 1-12.600 7.400L3.500 20.500l1.600-4.200A8.500 8.500 0 1 1 20.500 11.500z"/>');
+  var SEND = svg('<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>');
+  var SAVE = svg('<path d="M6 3.500h12v17l-6-4.500-6 4.500z"/>');
+  function real(c) {
+    return '<div class="rm rm-site"><div class="mk-bar"><i></i><i></i><i></i><span>' + c.url + '</span></div>' +
+      '<div class="rs-nav"><b>' + c.nome + '</b><span>' + c.menu.join('</span><span>') + '</span></div>' +
+      '<div class="rs-hero">' + photo(c.capa, c.titulo) + '<div><strong>' + c.titulo + '</strong><small>' + c.sub + '</small><em>' + c.cta + '</em></div></div>' +
+      '<div class="rs-items">' + c.itens.map(function (i) { return '<figure>' + photo(i[0], i[1]) + '<figcaption>' + i[1] + '</figcaption></figure>'; }).join('') + '</div></div>' +
+
+      '<div class="rm rm-g"><div class="rg-photos">' + c.galeria.map(function (g) { return photo(g); }).join('') + '</div>' +
+      '<div class="rg-body"><b>' + c.nome + '</b>' + stars + '<small>' + c.cat + ' · Anápolis, GO</small>' +
+      '<div class="rg-actions"><span>' + ic('phone') + 'Ligar</span><span>' + ic('route') + 'Rotas</span><span>' + ic('globe') + 'Site</span><span>' + ic('share') + 'Enviar</span></div>' +
+      '<div class="rg-tabs"><span class="on">Visão geral</span><span>Avaliações</span><span>Fotos</span></div>' +
+      '<p>' + ic('pin') + 'Centro, Anápolis – GO</p><p><i>Aberto</i> · ' + c.horario + '</p><p>' + ic('globe') + c.url + '</p></div></div>' +
+
+      '<div class="rm rm-ig"><div class="ig-head"><span class="av">' + photo(c.galeria[0]) + '</span><div><b>' + c.user + '</b><small>Patrocinado</small></div><i>···</i></div>' +
+      '<div class="ig-img">' + photo(c.anuncio, c.chamada) + '<span>' + c.chamada + '</span></div>' +
+      '<div class="ig-cta">' + c.botao + ic('arrow') + '</div>' +
+      '<div class="ig-icons">' + HEART + COMM + SEND + SAVE + '</div>' +
+      '<p class="ig-cap"><b>' + c.user + '</b> ' + c.legenda + '</p></div>';
+  }
+  DEMOS[0].real = true;
+  DEMOS[0].html = function () {
+    return real({ nome: 'Restaurante Exemplo', url: 'seurestaurante.com.br', menu: ['Cardápio', 'Reservas', 'Contato'], cat: 'Restaurante', horario: 'fecha às 23h',
+      titulo: 'Sabor que faz voltar', sub: 'Petiscos, massas e porções para compartilhar.', cta: 'Pedir pelo WhatsApp', capa: 'rest-salao',
+      itens: [['rest-massa', 'Massas'], ['rest-bolinho', 'Bolinhos'], ['rest-pastel', 'Porções']], galeria: ['rest-petiscos', 'rest-massa', 'rest-salao'],
+      user: 'restaurante.exemplo', anuncio: 'rest-petiscos', chamada: 'Hoje é dia de petisco', botao: 'Enviar mensagem', legenda: 'Chame a turma e reserve sua mesa.' });
+  };
+  DEMOS[2].real = true;
+  DEMOS[2].html = function () {
+    return real({ nome: 'Doceria Exemplo', url: 'suadoceria.com.br', menu: ['Catálogo', 'Encomendas', 'Contato'], cat: 'Doceria', horario: 'fecha às 19h',
+      titulo: 'Tortas feitas para celebrar', sub: 'Escolha no catálogo e peça direto no WhatsApp.', cta: 'Ver catálogo', capa: 'doce-corte',
+      itens: [['doce-torta', 'Tortas inteiras'], ['doce-fatia', 'Fatias'], ['doce-recheio', 'Recheados']], galeria: ['doce-torta', 'doce-fatia', 'doce-corte'],
+      user: 'doceria.exemplo', anuncio: 'doce-fatia', chamada: 'Encomende a sua', botao: 'Enviar mensagem', legenda: 'Torta de maracujá para o fim de semana.' });
+  };
+  DEMOS[2].titulo = 'Loja: vitrine aberta o dia todo';
+
   var tabs = $('#demo-tabs'), panels = $('#demo-panels');
   DEMOS.forEach(function (d, i) {
     var t = document.createElement('button');
@@ -123,7 +164,7 @@
       '<h4 class="recebe">O que você recebe</h4>' +
       '<ul>' + d.itens.map(function (it) { return '<li>' + ic('check') + it + '</li>'; }).join('') + '</ul>' +
       '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(d.wa) + '">' + ic('wa') + 'Quero algo assim</a></div>' +
-      '<div class="mocks" style="--tone:' + d.tone[0] + ';--tone2:' + d.tone[1] + '" aria-label="Composição ilustrativa">' + d.html() + '</div>';
+      '<div class="' + (d.real ? 'real' : 'mocks') + '" style="--tone:' + d.tone[0] + ';--tone2:' + d.tone[1] + '" aria-label="Composição ilustrativa">' + d.html() + '</div>';
     panels.appendChild(p);
   });
   function select(n) {
