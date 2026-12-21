@@ -240,7 +240,26 @@
       reel: '<div class="reelwrap" data-split="10"><video muted loop playsinline preload="metadata" poster="assets/video/captacao-v4.jpg" aria-label="Captação de fotos e vídeos no local e o resultado final"><source src="assets/video/captacao-v4.mp4" type="video/mp4"></video><span class="phase">Captação</span></div>',
       video: '<div class="bv-video"><div class="ph9">' + ic('play') + '</div><i class="prog"></i><span class="chipx">Reels</span></div>',
       foto: '<div class="bv-foto"><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><i class="flash"></i></div>',
-      site: '<div class="vr-s"><div class="vr-url"><i></i><i></i><i></i><span>suaempresa.com.br</span></div><div class="vr-nav"><b>Sua Empresa</b><span>Catálogo</span><span>Contato</span></div><div class="vr-hero">' + vimg('loja-capa') + '<div><strong>Coleção nova na loja</strong><em>Pedir pelo WhatsApp</em></div></div><div class="vr-items"><figure>' + vimg('loja-1') + '<figcaption>Camisetas</figcaption></figure><figure>' + vimg('loja-3') + '<figcaption>Calças</figcaption></figure><figure>' + vimg('loja-2') + '<figcaption>Tricôs</figcaption></figure></div></div>',
+      site: (function () {
+        var prod = function (img, nome, preco) { return '<figure>' + vimg(img) + '<figcaption>' + nome + '<b>' + preco + '</b></figcaption><i>+</i></figure>'; };
+        var prato = function (img, nome, desc, preco) { return '<li>' + vimg(img) + '<div><b>' + nome + '</b><small>' + desc + '</small></div><em>' + preco + '</em></li>'; };
+        var catalogo = '<div class="wb wb-cat"><header><b>BRISA</b><span>☰</span></header><div class="wb-search">Buscar no catálogo</div><div class="wb-chips"><span class="on">Tudo</span><span>Camisetas</span><span>Tricôs</span><span>Calças</span></div>' +
+          '<div class="wb-ban">' + vimg('loja-ad') + '<div><strong>Nova coleção</strong><small>Até 40% OFF</small></div></div>' +
+          '<div class="wb-grid">' + prod('loja-1', 'Camiseta básica', 'R$ 59') + prod('loja-3', 'Calça alfaiataria', 'R$ 129') + prod('loja-2', 'Tricô macio', 'R$ 149') + prod('loja-capa', 'Jaqueta', 'R$ 189') + prod('loja-ad', 'Casaco vinho', 'R$ 229') + prod('loja-1', 'Kit 3 peças', 'R$ 139') + '</div>' +
+          '<div class="wb-foot">Pedido pelo WhatsApp · Entregamos em Anápolis</div></div>';
+        var clinica = '<div class="wb wb-cli"><header><b>Lumi<small>odontologia</small></b><em>Agendar</em></header><div class="wb-hero">' + vimg('clin-capa') + '<div><strong>Seu sorriso em boas mãos</strong><small>Atendimento com hora marcada.</small><em>Agendar pelo WhatsApp</em></div></div>' +
+          '<h5>Especialidades</h5><div class="wb-cards"><div>' + vimg('clin-1') + '<b>Diagnóstico</b></div><div>' + vimg('clin-2') + '<b>Tratamentos</b></div><div>' + vimg('clin-ad') + '<b>Estética</b></div></div>' +
+          '<div class="wb-split">' + vimg('clin-3') + '<div><h5>Estrutura completa</h5><p>Ambiente confortável, equipamentos modernos e equipe atenciosa.</p></div></div>' +
+          '<div class="wb-quote"><span>★★★★★</span><p>“Atendimento excelente e sem demora.”</p><small>Paciente exemplo</small></div>' +
+          '<div class="wb-call"><strong>Vamos cuidar do seu sorriso?</strong><em>Falar no WhatsApp</em></div><div class="wb-foot">Centro, Anápolis - GO · Seg a sex, 8h às 18h</div></div>';
+        var rest = '<div class="wb wb-res"><header><b>Nonna Aurora</b><span>Cardápio · Reservas</span></header><div class="wb-hero">' + vimg('rest-capa') + '<div><i>cucina italiana</i><strong>Mesa posta, massa fresca</strong><em>Reservar mesa</em></div></div>' +
+          '<h5>Os favoritos da casa</h5><ul class="wb-menu">' + prato('rest-2', 'Massa da Nonna', 'Molho da casa e frango', 'R$ 42') + prato('rest-1', 'Salmão grelhado', 'Legumes e ervas', 'R$ 68') + prato('rest-3', 'Salada Aurora', 'Folhas e grãos', 'R$ 34') + prato('rest-ad', 'Camarão cremoso', 'Arroz e coentro', 'R$ 72') + '</ul>' +
+          '<div class="wb-call">' + '<strong>Quinta é Noite da Massa</strong><em>Garantir minha mesa</em></div><div class="wb-foot">Aberto de terça a domingo · Anápolis - GO</div></div>';
+        var list = [['Catálogo digital', 'brisamoda.com.br', catalogo], ['Site de clínica', 'lumiodonto.com.br', clinica], ['Site de restaurante', 'nonnaaurora.com.br', rest]];
+        return '<div class="wsh"><div class="wsh-tabs">' + list.map(function (x, i) { return '<button type="button"' + (i ? '' : ' class="on"') + '>' + x[0] + '</button>'; }).join('') + '</div>' +
+          '<div class="wsh-win"><div class="vr-url"><i></i><i></i><i></i><span>' + list[0][1] + '</span></div><div class="wsh-view">' +
+          list.map(function (x, i) { return '<div class="wsh-page' + (i ? '' : ' on') + '" data-url="' + x[1] + '">' + x[2] + '</div>'; }).join('') + '</div></div></div>';
+      })(),
       google: (function () {
         var ads = [
           ['ax-red', 'Financiamento', 'facilitado', 'Sua moto nova com <b>aprovação rápida</b>', 'moto-a', 'Entrada a partir de', 'R$ 99', 'Simulação em', '5', 'minutos', 'Tanque', 'cheio', 'Capacete', 'grátis'],
@@ -417,4 +436,31 @@
   [].forEach.call(d,function(b,k){ b.addEventListener('click',function(){ go(k); play(); }); });
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); else clearInterval(t); }); },{threshold:.3}).observe(box);
   else play();
+})();
+
+/* ---- sites de exemplo com rolagem automática (passo 5) ---- */
+(function(){
+  var box=document.querySelector('.wsh'); if(!box) return;
+  var tabs=box.querySelectorAll('.wsh-tabs button'), pages=box.querySelectorAll('.wsh-page'), url=box.querySelector('.vr-url span'), view=box.querySelector('.wsh-view');
+  var i=0, anim=null, timer=null, vis=false;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches || !view.animate;
+  function stop(){ if(anim){ anim.onfinish=null; anim.cancel(); anim=null; } clearTimeout(timer); }
+  function run(){
+    stop();
+    if(still||!vis) return;
+    var page=pages[i].firstElementChild, dist=Math.max(0,page.offsetHeight-view.clientHeight);
+    anim=page.animate([{transform:'translateY(0)',offset:0},{transform:'translateY(0)',offset:.12},{transform:'translateY(-'+dist+'px)',offset:.9},{transform:'translateY(-'+dist+'px)',offset:1}],{duration:Math.max(6000,dist*22),easing:'ease-in-out',fill:'forwards'});
+    anim.onfinish=function(){ timer=setTimeout(function(){ show((i+1)%pages.length); },500); };
+  }
+  function show(n){
+    stop(); i=n;
+    [].forEach.call(tabs,function(t,k){ t.classList.toggle('on',k===n); });
+    [].forEach.call(pages,function(p,k){ p.classList.toggle('on',k===n); });
+    url.textContent=pages[n].getAttribute('data-url');
+    run();
+  }
+  [].forEach.call(tabs,function(t,k){ t.addEventListener('click',function(){ show(k); }); });
+  if(still) view.classList.add('manual');
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ vis=e.isIntersecting; if(vis) run(); else stop(); }); },{threshold:.3}).observe(box);
+  else { vis=true; run(); }
 })();
