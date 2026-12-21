@@ -130,21 +130,27 @@
       '<div class="ig-icons">' + HEART + COMM + SEND + SAVE + '</div>' +
       '<p class="ig-cap"><b>' + c.user + '</b> ' + c.legenda + '</p></div>';
   }
-  DEMOS[0].real = true;
-  DEMOS[0].html = function () {
-    return real({ nome: 'Restaurante Exemplo', url: 'seurestaurante.com.br', menu: ['Cardápio', 'Reservas', 'Contato'], cat: 'Restaurante', horario: 'fecha às 23h',
-      titulo: 'Sabor que faz voltar', sub: 'Petiscos, massas e porções para compartilhar.', cta: 'Pedir pelo WhatsApp', capa: 'rest-salao',
-      itens: [['rest-massa', 'Massas'], ['rest-bolinho', 'Bolinhos'], ['rest-pastel', 'Porções']], galeria: ['rest-petiscos', 'rest-massa', 'rest-salao'],
-      user: 'restaurante.exemplo', anuncio: 'rest-petiscos', chamada: 'Hoje é dia de petisco', botao: 'Enviar mensagem', legenda: 'Chame a turma e reserve sua mesa.' });
-  };
-  DEMOS[2].real = true;
-  DEMOS[2].html = function () {
-    return real({ nome: 'Doceria Exemplo', url: 'suadoceria.com.br', menu: ['Catálogo', 'Encomendas', 'Contato'], cat: 'Doceria', horario: 'fecha às 19h',
-      titulo: 'Tortas feitas para celebrar', sub: 'Escolha no catálogo e peça direto no WhatsApp.', cta: 'Ver catálogo', capa: 'doce-corte',
-      itens: [['doce-torta', 'Tortas inteiras'], ['doce-fatia', 'Fatias'], ['doce-recheio', 'Recheados']], galeria: ['doce-torta', 'doce-fatia', 'doce-corte'],
-      user: 'doceria.exemplo', anuncio: 'doce-fatia', chamada: 'Encomende a sua', botao: 'Enviar mensagem', legenda: 'Torta de maracujá para o fim de semana.' });
-  };
-  DEMOS[2].titulo = 'Loja: vitrine aberta o dia todo';
+  var BASE = [
+    { nome: 'Restaurante Exemplo', p: 'rest', url: 'seurestaurante.com.br', menu: ['Cardápio', 'Reservas', 'Contato'], cat: 'Restaurante', horario: 'fecha às 23h',
+      titulo: 'Sabor que faz voltar', sub: 'Pratos feitos na hora para almoço e jantar.', cta: 'Reservar pelo WhatsApp', itens: ['Peixes', 'Massas', 'Saladas'],
+      user: 'restaurante.exemplo', chamada: 'Jantar especial hoje', botao: 'Enviar mensagem', legenda: 'Chame quem você gosta e reserve sua mesa.' },
+    { nome: 'Clínica Exemplo', p: 'clin', url: 'suaclinica.com.br', menu: ['Especialidades', 'Equipe', 'Contato'], cat: 'Clínica odontológica', horario: 'fecha às 18h',
+      titulo: 'Seu sorriso em boas mãos', sub: 'Atendimento com hora marcada e sem complicação.', cta: 'Agendar pelo WhatsApp', itens: ['Diagnóstico', 'Atendimento', 'Estrutura'],
+      user: 'clinica.exemplo', chamada: 'Agende sua avaliação', botao: 'Enviar mensagem', legenda: 'Cuide do seu sorriso. Fale com a nossa equipe.' },
+    { nome: 'Loja Exemplo', p: 'loja', url: 'sualoja.com.br', menu: ['Catálogo', 'Novidades', 'Contato'], cat: 'Loja de roupas', horario: 'fecha às 19h',
+      titulo: 'Coleção nova na loja', sub: 'Veja o catálogo e peça direto no WhatsApp.', cta: 'Ver catálogo', itens: ['Camisetas', 'Básicos', 'Tricôs'],
+      user: 'loja.exemplo', chamada: 'Novidades da semana', botao: 'Comprar pelo WhatsApp', legenda: 'Peças novas chegaram. Venha conferir.' },
+    { nome: 'Oficina Exemplo', p: 'ofi', url: 'suaoficina.com.br', menu: ['Serviços', 'Orçamento', 'Contato'], cat: 'Oficina mecânica', horario: 'fecha às 18h',
+      titulo: 'Seu carro pronto para rodar', sub: 'Orçamento rápido e serviço com transparência.', cta: 'Pedir orçamento', itens: ['Motor', 'Troca de óleo', 'Revisão'],
+      user: 'oficina.exemplo', chamada: 'Revisão antes da viagem', botao: 'Pedir orçamento', legenda: 'Agende a revisão e viaje tranquilo.' }
+  ];
+  BASE.forEach(function (c, i) {
+    var itens = c.itens.map(function (nome, k) { return [c.p + '-' + (k + 1), nome]; });
+    c.capa = c.p + '-capa'; c.anuncio = c.p + '-ad'; c.galeria = [c.p + '-ad', c.p + '-1', c.p + '-capa']; c.itens = itens;
+    DEMOS[i].real = true;
+    DEMOS[i].html = function () { return real(c); };
+  });
+  DEMOS[3].titulo = 'Prestador de serviços: da busca direto para o orçamento';
 
   var tabs = $('#demo-tabs'), panels = $('#demo-panels');
   DEMOS.forEach(function (d, i) {
