@@ -187,7 +187,7 @@
         cta: 'Quero isso na minha loja', msg: 'Olá, Gabriel! Quero anúncio e catálogo online para a minha loja.',
         steps: [
           ['Viu o anúncio', 'A oferta chama a atenção.', 'ig',
-            '<div class="na-top">' + av('Br') + '<div><b>brisa.moda</b><small>Patrocinado</small></div></div><div class="na-art">' + img('loja-ad', 'Cliente com sacolas') + '<div><i>Semana de ofertas</i><strong>até 40% OFF</strong><em>Só até sábado · oferta fictícia</em></div></div><div class="na-cta">Ver catálogo' + ic('arrow') + '</div><p class="na-leg"><b>brisa.moda</b> Coleção nova com preço de liquidação.</p>'],
+            '<div class="na-top">' + av('Br') + '<div><b>brisa.moda</b><small>Patrocinado</small></div></div><div class="na-art">' + img('loja-ad', 'Cliente com sacolas') + '<div><i>Semana de ofertas</i><strong>até 40% OFF</strong><em>Só até sábado</em></div></div><div class="na-cta">Ver catálogo' + ic('arrow') + '</div><p class="na-leg"><b>brisa.moda</b> Coleção nova com preço de liquidação.</p>'],
           ['Entrou no site', 'O catálogo abre pronto para escolher.', 'st',
             '<div class="ph-url">brisamoda.com.br</div><div class="st-nav"><b>BRISA</b><span>Catálogo</span></div><div class="st-banner">' + img('loja-capa', 'Loja') + '<strong>Nova coleção</strong></div><div class="st-grid"><figure>' + img('loja-1') + '<figcaption>Camisetas<b>R$ 59</b></figcaption></figure><figure>' + img('loja-3') + '<figcaption>Calças<b>R$ 129</b></figcaption></figure><figure>' + img('loja-2') + '<figcaption>Tricôs<b>R$ 149</b></figcaption></figure><figure>' + img('loja-capa') + '<figcaption>Jaquetas<b>R$ 189</b></figcaption></figure></div>'],
           ['Fez o pedido', 'Direto no WhatsApp da loja.', 'wz', chat('Br', 'Brisa Moda', [[1, 'Oi! Quero o tricô do site, tamanho M.'], [0, 'Temos! Reservo para você?'], [1, 'Sim, busco hoje.'], [0, 'Separado ✅<br>Te esperamos!']])]
@@ -236,7 +236,7 @@
     var vimg = function (n) { return '<img loading="lazy" src="assets/demo/' + n + '.jpg" alt="">'; };
     var vis = {
       plaquinha: '<img class="pl" loading="lazy" src="assets/plaquinha-azul.webp" alt="Placa de avaliação para o Google">',
-      perfil: '<div class="gmb"><div class="gm-head"><b>Sua Empresa</b><i>⋮</i><i>✕</i><small>4,9 <em>★</em> (1,2 mil) · Loja de roupas</small></div><div class="gm-tabs"><span class="on">Geral</span><span>Avaliar</span><span>Fotos</span></div><div class="gm-ph">' + vimg('loja-capa') + '<div>' + vimg('loja-1') + '<em>▶ 0:13</em></div></div><div class="gm-btns"><span>' + ic('globe') + 'Site</span><span>' + ic('route') + 'Rotas</span><span><svg class="icon" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Salvar</span><span>' + ic('share') + 'Compartilhar</span><span>' + ic('phone') + 'Ligar</span></div><div class="gm-row"><span class="gm-ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><p><u>Aberto</u> · Fecha 19:00</p></div><div class="gm-row"><span class="gm-ic">' + ic('pin') + '</span><p>Av. Exemplo, 100 - Centro,<br>Anápolis - GO</p><span class="gm-map"><svg viewBox="0 0 80 70" preserveAspectRatio="none"><rect width="80" height="70" fill="#e8eaed"/><path d="M-5 50L85 18M22 -5L40 75M60 -5L55 75M-5 20L85 62" stroke="#fff" stroke-width="5" fill="none"/><path d="M-5 38L85 46" stroke="#aecbfa" stroke-width="4" fill="none"/><path d="M46 12c-6 0-10 4-10 10 0 7 10 17 10 17s10-10 10-17c0-6-4-10-10-10z" fill="#ea4335"/><circle cx="46" cy="22" r="3.5" fill="#fff"/></svg></span></div><div class="gm-row"><span class="gm-ic">' + ic('star') + '</span><p>4,9 <em>★★★★★</em> · 1.248 Avaliar</p><i>›</i></div><div class="gm-row"><span class="gm-ic">' + ic('phone') + '</span><p>(62) 90000-0000</p><i>›</i></div></div>',
+      perfil: '<div class="gmb"><div class="gm-head"><b>Sua Empresa</b><i>⋮</i><i>✕</i><small>4,9 <em>★</em> (1,2 mil) · Loja de roupas</small></div><div class="gm-tabs"><span class="on">Geral</span><span>Avaliar</span><span>Fotos</span></div><div class="gm-ph">' + vimg('fachada') + '<div>' + vimg('loja-1') + '<em>▶ 0:13</em></div></div><div class="gm-btns"><span>' + ic('globe') + 'Site</span><span>' + ic('route') + 'Rotas</span><span><svg class="icon" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>Salvar</span><span>' + ic('phone') + 'Ligar</span></div><div class="gm-row"><span class="gm-ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><p><u>Aberto</u> · Fecha 19:00</p></div><div class="gm-row"><span class="gm-ic">' + ic('pin') + '</span><p>Av. Exemplo, 100 - Centro,<br>Anápolis - GO</p><span class="gm-map"><svg viewBox="0 0 80 70" preserveAspectRatio="none"><rect width="80" height="70" fill="#e8eaed"/><path d="M-5 50L85 18M22 -5L40 75M60 -5L55 75M-5 20L85 62" stroke="#fff" stroke-width="5" fill="none"/><path d="M-5 38L85 46" stroke="#aecbfa" stroke-width="4" fill="none"/><path d="M46 12c-6 0-10 4-10 10 0 7 10 17 10 17s10-10 10-17c0-6-4-10-10-10z" fill="#ea4335"/><circle cx="46" cy="22" r="3.5" fill="#fff"/></svg></span></div><div class="gm-row"><span class="gm-ic">' + ic('star') + '</span><p>4,9 <em>★★★★★</em> · 1.248 Avaliar</p><i>›</i></div><div class="gm-row"><span class="gm-ic">' + ic('phone') + '</span><p>(62) 90000-0000</p><i>›</i></div></div>',
       reel: '<div class="reelwrap" data-split="10"><video muted loop playsinline preload="metadata" poster="assets/video/captacao-v4.jpg" aria-label="Captação de fotos e vídeos no local e o resultado final"><source src="assets/video/captacao-v4.mp4" type="video/mp4"></video><span class="phase">Captação</span></div>',
       video: '<div class="bv-video"><div class="ph9">' + ic('play') + '</div><i class="prog"></i><span class="chipx">Reels</span></div>',
       foto: '<div class="bv-foto"><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><i class="flash"></i></div>',
@@ -248,13 +248,18 @@
           ['ax-dark', 'Liquida', 'coleção', 'Peças novas com <b>preço de outlet</b>', 'loja-ad', 'Descontos de até', '40%', 'Só até', '3', 'dias', 'Parcele', 'em 6x', 'Retire', 'na loja'],
           ['ax-orange', 'Revisão de', 'férias', 'Viaje tranquilo com o <b>carro em dia</b>', 'ofi-ad', 'Pacote a partir de', 'R$ 149', 'Orçamento em', '10', 'minutos', 'Check-up', '20 itens', 'Lavagem', 'grátis']
         ];
-        return '<div class="vr-ig ads"><div class="vr-igh"><span>SE</span><div><b>suaempresa</b><small>Patrocinado</small></div></div><div class="ax-stage">' +
+        var glyph = function (d) { return '<svg viewBox="0 0 24 24">' + d + '</svg>'; };
+        return '<div class="vr-ig ads"><div class="vr-igh"><span>SE</span><div><b>suaempresaanapolis</b><small>Anúncio</small></div><i>···</i></div><div class="ax-stage">' +
           ads.map(function (a, i) {
             return '<div class="adx ' + a[0] + (i ? '' : ' on') + '"><div class="ax-t"><b>' + a[1] + '</b><strong>' + a[2] + '</strong><span>' + a[3] + '</span></div>' +
               '<div class="ax-mid">' + vimg(a[4]) + '<div class="ax-boxes"><div class="ax-price"><small>' + a[5] + '</small><b>' + a[6] + '</b></div><div class="ax-info"><small>' + a[7] + '</small><b>' + a[8] + '</b><small>' + a[9] + '</small></div></div></div>' +
               '<div class="ax-bonus"><i>E mais:</i><span>' + a[10] + '<b>' + a[11] + '</b></span><em>+</em><span>' + a[12] + '<b>' + a[13] + '</b></span></div>' +
-              '<div class="ax-cta">➤ Mande uma mensagem</div><small class="ax-note">Oferta fictícia</small></div>';
-          }).join('') + '</div><div class="ax-dots">' + ads.map(function (a, i) { return '<button type="button" aria-label="Anúncio ' + (i + 1) + '"' + (i ? '' : ' class="on"') + '></button>'; }).join('') + '</div></div>';
+              '</div>';
+          }).join('') + '</div><div class="ax-wa">Enviar mensagem pelo WhatsApp<span>›</span></div><div class="ax-icons">' +
+          glyph('<path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.7 4.5 6.8 4.5c2 0 3.7 1.1 5.2 3 1.5-1.9 3.2-3 5.2-3 3.1 0 5.2 2.8 4 6.2C19.5 15.4 12 20 12 20z"/>') +
+          glyph('<path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.5z"/>') +
+          glyph('<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>') + glyph('<path d="M6 3.5h12v17l-6-4.5-6 4.5z"/>') +
+          '</div><p class="ax-cap"><b>suaempresaanapolis</b> <span>Oferta por tempo limitado. Fale com a gente</span>… <em>mais</em></p><div class="ax-dots">' + ads.map(function (a, i) { return '<button type="button" aria-label="Anúncio ' + (i + 1) + '"' + (i ? '' : ' class="on"') + '></button>'; }).join('') + '</div></div>';
       })(),
       tudo: '<div class="bv-tudo"><span>' + ic('star') + 'Avaliações</span><span>' + ic('pin') + 'Perfil</span><span>' + ic('cam') + 'Conteúdo</span><span>' + ic('ads') + 'Anúncios</span><span>' + ic('site') + 'Site</span></div>'
     };
@@ -404,7 +409,9 @@
 (function(){
   var box=document.querySelector('.ads'); if(!box) return;
   var s=box.querySelectorAll('.adx'), d=box.querySelectorAll('.ax-dots button'), i=0, t=null;
-  function go(n){ i=n; [].forEach.call(s,function(e,k){ e.classList.toggle('on',k===n); }); [].forEach.call(d,function(e,k){ e.classList.toggle('on',k===n); }); }
+  var cap=box.querySelector('.ax-cap span'), CAPS=['Sua moto nova com entrada facilitada','Quinta é noite de massa. Reserve já','Coleção com preço de liquidação','Carro revisado antes de viajar'];
+  if(cap) cap.textContent=CAPS[0];
+  function go(n){ i=n; if(cap) cap.textContent=CAPS[n]; [].forEach.call(s,function(e,k){ e.classList.toggle('on',k===n); }); [].forEach.call(d,function(e,k){ e.classList.toggle('on',k===n); }); }
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(){ clearInterval(t); if(!still) t=setInterval(function(){ go((i+1)%s.length); },3500); }
   [].forEach.call(d,function(b,k){ b.addEventListener('click',function(){ go(k); play(); }); });
