@@ -145,13 +145,11 @@
     var zap = '<div class="na-zh"><span class="na-av">NA</span><div><b>Nonna Aurora</b><small>online</small></div></div>' +
       '<div class="na-chat"><p class="me">Oi! Vi o anúncio. Tem mesa para 4 hoje?</p><p>Temos sim! Às 20h fica bom?</p><p class="me">Perfeito.</p><p>Mesa reservada ✅<br>Esperamos vocês!</p></div>';
     p.className = 'demo-panel na';
-    p.innerHTML = '<div class="na-head"><span class="badge">Exemplo demonstrativo · marca fictícia</span>' +
-      '<div class="na-logo">Nonna Aurora<small>cucina italiana</small></div><p>Da vontade de comer à mesa reservada, em três toques.</p></div>' +
-      '<ol class="na-track">' +
+    p.innerHTML = '<ol class="na-track">' +
       tela(1, 'Viu o anúncio', 'A oferta aparece no Instagram.', 'ig', anuncio) +
       tela(2, 'Conferiu no Google', 'Fotos, nota e horário passam confiança.', 'gg', google) +
       tela(3, 'Reservou a mesa', 'A conversa começa no WhatsApp.', 'wz', zap) +
-      '</ol><p class="na-hint">Arraste para o lado →</p>' +
+      '</ol>' +
       '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent('Olá, Gabriel! Quero esse caminho até o cliente para o meu restaurante.') + '">' + ic('wa') + 'Quero isso no meu restaurante</a>';
     if ('IntersectionObserver' in window) {
       var chat = p.querySelector('.na-chat');
@@ -207,10 +205,9 @@
     HIST.forEach(function (h) {
       var p = panels.children[h.i]; if (!p) return;
       p.className = 'demo-panel na ' + h.cls;
-      p.innerHTML = '<div class="na-head"><span class="badge">Exemplo demonstrativo · marca e avaliações fictícias</span><div class="na-logo">' + h.logo + '<small>' + h.sub + '</small></div><p>' + h.frase + '</p></div>' +
-        '<ol class="na-track">' + h.steps.map(function (s, k) {
+      p.innerHTML = '<ol class="na-track">' + h.steps.map(function (s, k) {
           return '<li class="na-step"><div class="na-cap"><b>' + (k + 1) + '</b><div><strong>' + s[0] + '</strong><span>' + s[1] + '</span></div></div><div class="na-phone"><div class="na-screen ' + s[2] + '">' + s[3] + '</div></div></li>';
-        }).join('') + '</ol><p class="na-hint">Arraste para o lado →</p>' +
+        }).join('') + '</ol>' +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(h.msg) + '">' + ic('wa') + h.cta + '</a>';
       var c = p.querySelector('.na-chat');
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { c.classList.toggle('play', e.isIntersecting); }); }, { threshold: .5 }).observe(c);
@@ -463,4 +460,37 @@
   if(still) view.classList.add('manual');
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ vis=e.isIntersecting; if(vis) run(); else stop(); }); },{threshold:.3}).observe(box);
   else { vis=true; run(); }
+})();
+
+/* ---- exemplos em rotação automática (sem categorias) ---- */
+(function(){
+  var sec=document.getElementById('exemplos'), wrap=document.getElementById('demo-panels'), tabs=document.querySelectorAll('#demo-tabs .tab');
+  if(!sec||!wrap||!tabs.length) return;
+  var total=wrap.children.length, cur=0, step=0, timer=null, vis=false, hold=0;
+  var mobile=window.matchMedia('(max-width:860px)');
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots=document.createElement('div'); dots.className='ex-dots';
+  for(var k=0;k<total;k++){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Exemplo '+(k+1)); dots.appendChild(d); }
+  var note=document.createElement('p'); note.className='ex-note'; note.textContent='Imagens ilustrativas.';
+  wrap.parentNode.appendChild(dots); wrap.parentNode.appendChild(note);
+  function mark(){ [].forEach.call(dots.children,function(e,i){ e.classList.toggle('on',i===cur); }); }
+  function track(){ return wrap.children[cur].querySelector('.na-track'); }
+  function slide(n,smooth){
+    var t=track(); if(!t) return; var li=t.children[n]; if(!li) return;
+    t.scrollTo({left:li.offsetLeft-(t.clientWidth-li.offsetWidth)/2, behavior:smooth?'smooth':'auto'});
+  }
+  function show(n){ cur=(n+total)%total; step=0; tabs[cur].click(); slide(0,false); mark(); }
+  function next(){
+    if(Date.now()<hold) return schedule();
+    if(mobile.matches && step<2){ step++; slide(step,true); }
+    else show(cur+1);
+    schedule();
+  }
+  function schedule(){ clearTimeout(timer); if(vis&&!still) timer=setTimeout(next, mobile.matches?3200:7000); }
+  [].forEach.call(dots.children,function(e,i){ e.addEventListener('click',function(){ show(i); schedule(); }); });
+  wrap.addEventListener('pointerdown',function(){ hold=Date.now()+8000; });
+  wrap.addEventListener('touchstart',function(){ hold=Date.now()+8000; },{passive:true});
+  mark();
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ vis=e.isIntersecting; if(vis) schedule(); else clearTimeout(timer); }); },{threshold:.2}).observe(wrap);
+  else { vis=true; schedule(); }
 })();
