@@ -241,7 +241,21 @@
       video: '<div class="bv-video"><div class="ph9">' + ic('play') + '</div><i class="prog"></i><span class="chipx">Reels</span></div>',
       foto: '<div class="bv-foto"><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><div class="ph">' + ic('cam') + '</div><i class="flash"></i></div>',
       site: '<div class="vr-s"><div class="vr-url"><i></i><i></i><i></i><span>suaempresa.com.br</span></div><div class="vr-nav"><b>Sua Empresa</b><span>Catálogo</span><span>Contato</span></div><div class="vr-hero">' + vimg('loja-capa') + '<div><strong>Coleção nova na loja</strong><em>Pedir pelo WhatsApp</em></div></div><div class="vr-items"><figure>' + vimg('loja-1') + '<figcaption>Camisetas</figcaption></figure><figure>' + vimg('loja-3') + '<figcaption>Calças</figcaption></figure><figure>' + vimg('loja-2') + '<figcaption>Tricôs</figcaption></figure></div></div>',
-      google: '<div class="vr-ads"><div class="vr-ig"><div class="vr-igh"><span>SE</span><div><b>suaempresa</b><small>Patrocinado</small></div></div><div class="vr-art">' + vimg('rest-2') + '<div><i>Semana especial</i><strong>Massa em dobro</strong><em>Oferta fictícia</em></div></div><div class="vr-cta">Enviar mensagem' + ic('arrow') + '</div></div><div class="vr-msgs"><p>Oi! Vi o anúncio.</p><p>Ainda tem a oferta?</p><p>Quero reservar.</p></div></div>',
+      google: (function () {
+        var ads = [
+          ['ax-red', 'Financiamento', 'facilitado', 'Sua moto nova com <b>aprovação rápida</b>', 'moto-a', 'Entrada a partir de', 'R$ 99', 'Simulação em', '5', 'minutos', 'Tanque', 'cheio', 'Capacete', 'grátis'],
+          ['ax-wine', 'Noite da', 'massa', 'Jantar especial <b>toda quinta-feira</b>', 'rest-2', 'Prato a partir de', 'R$ 29', 'Reserva em', '1', 'minuto', 'Segundo', 'prato', 'Sobremesa', 'grátis'],
+          ['ax-dark', 'Liquida', 'coleção', 'Peças novas com <b>preço de outlet</b>', 'loja-ad', 'Descontos de até', '40%', 'Só até', '3', 'dias', 'Parcele', 'em 6x', 'Retire', 'na loja'],
+          ['ax-orange', 'Revisão de', 'férias', 'Viaje tranquilo com o <b>carro em dia</b>', 'ofi-ad', 'Pacote a partir de', 'R$ 149', 'Orçamento em', '10', 'minutos', 'Check-up', '20 itens', 'Lavagem', 'grátis']
+        ];
+        return '<div class="vr-ig ads"><div class="vr-igh"><span>SE</span><div><b>suaempresa</b><small>Patrocinado</small></div></div><div class="ax-stage">' +
+          ads.map(function (a, i) {
+            return '<div class="adx ' + a[0] + (i ? '' : ' on') + '"><div class="ax-t"><b>' + a[1] + '</b><strong>' + a[2] + '</strong><span>' + a[3] + '</span></div>' +
+              '<div class="ax-mid">' + vimg(a[4]) + '<div class="ax-boxes"><div class="ax-price"><small>' + a[5] + '</small><b>' + a[6] + '</b></div><div class="ax-info"><small>' + a[7] + '</small><b>' + a[8] + '</b><small>' + a[9] + '</small></div></div></div>' +
+              '<div class="ax-bonus"><i>E mais:</i><span>' + a[10] + '<b>' + a[11] + '</b></span><em>+</em><span>' + a[12] + '<b>' + a[13] + '</b></span></div>' +
+              '<div class="ax-cta">➤ Mande uma mensagem</div><small class="ax-note">Oferta fictícia</small></div>';
+          }).join('') + '</div><div class="ax-dots">' + ads.map(function (a, i) { return '<button type="button" aria-label="Anúncio ' + (i + 1) + '"' + (i ? '' : ' class="on"') + '></button>'; }).join('') + '</div></div>';
+      })(),
       tudo: '<div class="bv-tudo"><span>' + ic('star') + 'Avaliações</span><span>' + ic('pin') + 'Perfil</span><span>' + ic('cam') + 'Conteúdo</span><span>' + ic('ads') + 'Anúncios</span><span>' + ic('site') + 'Site</span></div>'
     };
     $$('.step-vis').forEach(function (el) {
@@ -384,4 +398,16 @@
       if(e.isIntersecting){ var p=v.play(); if(p&&p.catch) p.catch(function(){ v.controls=true; }); } else v.pause();
     }); },{threshold:.4}).observe(v);
   } else { v.controls=true; }
+})();
+
+/* ---- anúncios rotativos (passo 4) ---- */
+(function(){
+  var box=document.querySelector('.ads'); if(!box) return;
+  var s=box.querySelectorAll('.adx'), d=box.querySelectorAll('.ax-dots button'), i=0, t=null;
+  function go(n){ i=n; [].forEach.call(s,function(e,k){ e.classList.toggle('on',k===n); }); [].forEach.call(d,function(e,k){ e.classList.toggle('on',k===n); }); }
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(){ clearInterval(t); if(!still) t=setInterval(function(){ go((i+1)%s.length); },3500); }
+  [].forEach.call(d,function(b,k){ b.addEventListener('click',function(){ go(k); play(); }); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); else clearInterval(t); }); },{threshold:.3}).observe(box);
+  else play();
 })();
