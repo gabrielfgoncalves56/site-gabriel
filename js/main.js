@@ -462,35 +462,59 @@
   else { vis=true; run(); }
 })();
 
-/* ---- exemplos em rotação automática (sem categorias) ---- */
+/* ---- exemplos em formato de stories: troca sozinha, barras de progresso e setas ---- */
 (function(){
-  var sec=document.getElementById('exemplos'), wrap=document.getElementById('demo-panels'), tabs=document.querySelectorAll('#demo-tabs .tab');
-  if(!sec||!wrap||!tabs.length) return;
-  var total=wrap.children.length, cur=0, step=0, timer=null, vis=false, hold=0;
-  var mobile=window.matchMedia('(max-width:860px)');
+  var wrap=document.getElementById('demo-panels'), tabs=document.querySelectorAll('#demo-tabs .tab');
+  if(!wrap||!tabs.length) return;
+  var N=wrap.children.length, cur=0, step=0, elapsed=0, last=0, paused=false, vis=false, raf=null, holdT=null;
+  var mq=window.matchMedia('(max-width:860px)');
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dots=document.createElement('div'); dots.className='ex-dots';
-  for(var k=0;k<total;k++){ var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Exemplo '+(k+1)); dots.appendChild(d); }
-  var note=document.createElement('p'); note.className='ex-note'; note.textContent='Imagens ilustrativas.';
-  wrap.parentNode.appendChild(dots); wrap.parentNode.appendChild(note);
-  function mark(){ [].forEach.call(dots.children,function(e,i){ e.classList.toggle('on',i===cur); }); }
+  var LABELS=['Restaurante · do anúncio ao WhatsApp','Clínica · do Google ao agendamento','Loja · do anúncio ao catálogo','Oficina · do Google ao orçamento'];
+  var STEP=[2700,2900,4400], DESK=8500;
+  // monta interface
+  var stage=document.createElement('div'); stage.className='st-stage';
+  wrap.parentNode.insertBefore(stage,wrap);
+  var ui=document.createElement('div'); ui.className='st-ui';
+  ui.innerHTML='<div class="st-bars">'+LABELS.map(function(l,i){ return '<button type="button" aria-label="'+l+'"><i></i></button>'; }).join('')+'</div><p class="st-label"></p>';
+  stage.appendChild(ui); stage.appendChild(wrap);
+  var prev=document.createElement('button'), nxt=document.createElement('button');
+  prev.type=nxt.type='button'; prev.className='st-arrow st-prev'; nxt.className='st-arrow st-next';
+  prev.setAttribute('aria-label','Anterior'); nxt.setAttribute('aria-label','Próximo'); prev.innerHTML='‹'; nxt.innerHTML='›';
+  stage.appendChild(prev); stage.appendChild(nxt);
+  var note=document.createElement('p'); note.className='ex-note'; note.textContent='Imagens ilustrativas.'; stage.appendChild(note);
+  var bars=ui.querySelectorAll('.st-bars button i'), lab=ui.querySelector('.st-label');
+
   function track(){ return wrap.children[cur].querySelector('.na-track'); }
-  function slide(n,smooth){
-    var t=track(); if(!t) return; var li=t.children[n]; if(!li) return;
-    t.scrollTo({left:li.offsetLeft-(t.clientWidth-li.offsetWidth)/2, behavior:smooth?'smooth':'auto'});
+  function applyStep(){ var t=track(); if(!t) return; [].forEach.call(t.children,function(li,k){ li.classList.toggle('act',k===step); }); }
+  function show(n,s){ cur=(n+N)%N; step=s||0; elapsed=0; tabs[cur].click(); applyStep(); lab.textContent=(cur+1)+'/'+N+' · '+LABELS[cur]; paint(0); }
+  function total(){ return mq.matches ? STEP[0]+STEP[1]+STEP[2] : DESK; }
+  function done(){ if(!mq.matches) return elapsed; var s=0; for(var k=0;k<step;k++) s+=STEP[k]; return s+elapsed; }
+  function paint(){ var f=Math.min(1,done()/total()); [].forEach.call(bars,function(b,i){ b.style.transform='scaleX('+(i<cur?1:i===cur?f:0)+')'; }); }
+  function advance(){ // vai para a próxima tela (celular) ou próximo caso (computador)
+    if(mq.matches && step<2){ step++; elapsed=0; applyStep(); } else show(cur+1);
   }
-  function show(n){ cur=(n+total)%total; step=0; tabs[cur].click(); slide(0,false); mark(); }
-  function next(){
-    if(Date.now()<hold) return schedule();
-    if(mobile.matches && step<2){ step++; slide(step,true); }
-    else show(cur+1);
-    schedule();
+  function back(){
+    if(mq.matches && step>0){ step--; elapsed=0; applyStep(); } else show(cur-1, mq.matches?2:0);
   }
-  function schedule(){ clearTimeout(timer); if(vis&&!still) timer=setTimeout(next, mobile.matches?3200:7000); }
-  [].forEach.call(dots.children,function(e,i){ e.addEventListener('click',function(){ show(i); schedule(); }); });
-  wrap.addEventListener('pointerdown',function(){ hold=Date.now()+8000; });
-  wrap.addEventListener('touchstart',function(){ hold=Date.now()+8000; },{passive:true});
-  mark();
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ vis=e.isIntersecting; if(vis) schedule(); else clearTimeout(timer); }); },{threshold:.2}).observe(wrap);
-  else { vis=true; schedule(); }
+  function tick(ts){
+    seen(); var dt=Math.min(150,ts-last); last=ts;
+    if(!vis||paused||still) return;
+    elapsed+=dt;
+    var lim=mq.matches?STEP[step]:DESK;
+    if(elapsed>=lim) advance();
+    paint();
+  }
+  [].forEach.call(ui.querySelectorAll('.st-bars button'),function(b,i){ b.addEventListener('click',function(){ show(i); }); });
+  nxt.addEventListener('click',function(){ advance(); paint(); });
+  prev.addEventListener('click',function(){ back(); paint(); });
+  // segurar = pausar (como nos stories); toque curto não faz nada além de rolar a página
+  stage.addEventListener('pointerdown',function(e){ if(e.target.closest('button')) return; holdT=setTimeout(function(){ paused=true; stage.classList.add('is-paused'); },220); });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ stage.addEventListener(ev,function(){ clearTimeout(holdT); paused=false; stage.classList.remove('is-paused'); }); });
+  // deslizar para o lado também navega
+  var sx=null;
+  stage.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  stage.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>50){ dx<0?advance():back(); paint(); } },{passive:true});
+  mq.addEventListener&&mq.addEventListener('change',function(){ show(cur); });
+  function seen(){ var r=stage.getBoundingClientRect(), h=window.innerHeight; vis=r.top<h*.7 && r.bottom>h*.3; }
+  show(0); last=performance.now(); setInterval(function(){ tick(performance.now()); },50);
 })();

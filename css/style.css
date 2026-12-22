@@ -1006,3 +1006,31 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
 .ex-dots button{width:8px;height:8px;border-radius:50%;background:#3b414c;padding:0;transition:.3s}
 .ex-dots button.on{width:26px;border-radius:5px;background:#fff}
 .ex-note{text-align:center;font-size:.7rem;color:#6f7580;margin-top:14px}
+
+/* ===== exemplos em stories ===== */
+.ex-dots{display:none}
+.st-stage{position:relative}
+.st-ui{max-width:560px;margin:0 auto 18px}
+.st-bars{display:flex;gap:6px}
+.st-bars button{flex:1;height:22px;padding:9px 0;background:none;cursor:pointer}
+.st-bars button::before{content:"";display:block;height:4px;border-radius:3px;background:#2d323c}
+.st-bars button{position:relative}
+.st-bars button i{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:3px;background:#fff;transform-origin:left;transform:scaleX(0)}
+.st-label{text-align:center;color:#c9ccd4;font-size:.82rem;font-weight:600;margin-top:6px}
+.st-arrow{position:absolute;top:52%;z-index:5;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);color:#111;font-size:1.9rem;line-height:1;display:grid;place-items:center;padding:0 0 4px;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .2s,background .2s}
+.st-arrow:hover{transform:scale(1.08);background:#fff}
+.st-prev{left:0}.st-next{right:0}
+.st-stage.is-paused .st-label::after{content:" · pausado";color:#8fa3ff}
+.st-stage{touch-action:pan-y}
+.na-cap strong{font-size:1.05rem}
+.na-cap span{font-size:.88rem}
+@media(max-width:860px){
+  .na-track{display:block!important;overflow:visible!important;padding:0!important;margin:20px 0 14px!important}
+  .na-step{display:none!important;max-width:296px;margin:0 auto;flex:none}
+  .na-step.act{display:flex!important;animation:ex-fade .45s ease both}
+  .na-phone{max-width:296px}
+  .na-cap{min-height:56px}
+  .st-arrow{top:56%;width:42px;height:42px}
+  .st-prev{left:-6px}.st-next{right:-6px}
+}
+@media(min-width:861px){.st-prev{left:-10px;top:50%}.st-next{right:-10px;top:50%}}
