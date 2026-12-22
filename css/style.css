@@ -1056,3 +1056,6 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
 .plan-ok svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @keyframes pl-ok{0%,52%{opacity:0;transform:translateY(5px)}62%,88%{opacity:1;transform:none}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.plan *,.plan{animation:none!important}.pl-tg{background:#1faa59}.pl-tg::after{transform:translateX(13px)}.plan-bar i{transform:none}.plan-ok{opacity:1}}
+
+#plaquinha .cta-row{justify-content:center}
+#plaquinha .cta-row .btn{min-width:240px}

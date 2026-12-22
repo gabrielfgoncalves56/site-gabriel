@@ -483,7 +483,6 @@
   prev.type=nxt.type='button'; prev.className='st-arrow st-prev'; nxt.className='st-arrow st-next';
   prev.setAttribute('aria-label','Anterior'); nxt.setAttribute('aria-label','Próximo'); prev.innerHTML='‹'; nxt.innerHTML='›';
   stage.appendChild(prev); stage.appendChild(nxt);
-  var note=document.createElement('p'); note.className='ex-note'; note.textContent='Imagens ilustrativas.'; stage.appendChild(note);
   var bars=ui.querySelectorAll('.st-bars button i'), lab=ui.querySelector('.st-label');
 
   function track(){ return wrap.children[cur].querySelector('.na-track'); }
