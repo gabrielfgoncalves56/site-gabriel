@@ -266,7 +266,7 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
 .cta p{color:#a6abb5;margin:16px auto 32px;max-width:46ch}
 .cta .btn-wa{min-height:54px;padding:0 30px}
 .cta small{display:block;margin-top:18px;color:#7c828d;font-size:.8rem}
-.footer{padding:44px 0 110px;color:var(--mute);font-size:.86rem}
+.footer{padding:44px 0 48px;color:var(--mute);font-size:.86rem}
 .footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
 .footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 .footer a:hover{color:var(--ink)}
@@ -543,11 +543,7 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
   .sc-body{padding:20px}
 }
 /* barra fixa no celular */
-.dock{display:none}
 @media(max-width:700px){
-  .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:22px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(246,245,241,0),var(--bg) 42%);transform:translateY(110%);transition:transform .35s;pointer-events:none}
-  .dock.show{transform:none}
-  .dock .btn{pointer-events:auto;box-shadow:0 16px 30px -14px rgba(31,170,89,.7)}
   .fab{display:none}
 }
 .cta small a{color:#c7cbd6}

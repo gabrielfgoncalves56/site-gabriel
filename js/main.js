@@ -28,7 +28,6 @@
     var y = window.scrollY;
     header.classList.toggle('scrolled', y > 8);
     fab.classList.toggle('show', y > 520);
-    var dk = document.getElementById('dock'); if (dk) dk.classList.toggle('show', y > 420);
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -150,7 +149,7 @@
       tela(2, 'Conferiu no Google', 'Fotos, nota e horário passam confiança.', 'gg', google) +
       tela(3, 'Reservou a mesa', 'A conversa começa no WhatsApp.', 'wz', zap) +
       '</ol>' +
-      '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent('Olá, Gabriel! Quero esse caminho até o cliente para o meu restaurante.') + '">' + ic('wa') + 'Quero isso no meu restaurante</a>';
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent('Olá, Gabriel! Quero esse caminho até o cliente para o meu restaurante.') + '">' + ic('wa') + 'Quero isso no meu negócio</a>';
     if ('IntersectionObserver' in window) {
       var chat = p.querySelector('.na-chat');
       new IntersectionObserver(function (es) { es.forEach(function (e) { chat.classList.toggle('play', e.isIntersecting); }); }, { threshold: .5 }).observe(chat);
@@ -172,7 +171,7 @@
 
     var HIST = [
       { i: 1, cls: 'th-clin', logo: 'Lumi', sub: 'odontologia', ini: 'Lu', frase: 'Quem procura um dentista escolhe quem inspira confiança.',
-        cta: 'Quero isso na minha clínica', msg: 'Olá, Gabriel! Quero o perfil da minha clínica em destaque no Google.',
+        cta: 'Quero isso no meu negócio', msg: 'Olá, Gabriel! Quero o perfil da minha clínica em destaque no Google.',
         steps: [
           ['Pesquisou no Google', 'Sua clínica aparece em destaque.', 'gg',
             busca('dentista perto de mim') + '<div class="sr-hero">' + img('clin-capa', 'Consultório') + '</div><div class="sr-top"><b>Lumi Odontologia</b><div class="sr-nota"><strong>4,9</strong>' + st + '<small>(238)</small></div><small>Dentista · Anápolis</small><p><i>Aberto agora</i> · fecha às 18h</p></div>' + outros('Outra clínica', 'Outro consultório')],
@@ -182,7 +181,7 @@
           ['Agendou a consulta', 'O contato chega no WhatsApp.', 'wz', chat('Lu', 'Lumi Odontologia', [[1, 'Vi vocês no Google. Tem horário essa semana?'], [0, 'Temos quinta às 15h. Pode ser?'], [1, 'Pode sim!'], [0, 'Agendado ✅<br>Até quinta!']])]
         ] },
       { i: 2, cls: 'th-loja', logo: 'BRISA', sub: 'moda', ini: 'Br', frase: 'Sua vitrine aberta no celular do cliente, o dia inteiro.',
-        cta: 'Quero isso na minha loja', msg: 'Olá, Gabriel! Quero anúncio e catálogo online para a minha loja.',
+        cta: 'Quero isso no meu negócio', msg: 'Olá, Gabriel! Quero anúncio e catálogo online para a minha loja.',
         steps: [
           ['Viu o anúncio', 'A oferta chama a atenção.', 'ig',
             '<div class="na-top">' + av('Br') + '<div><b>brisa.moda</b><small>Patrocinado</small></div></div><div class="na-art">' + img('loja-ad', 'Cliente com sacolas') + '<div><i>Semana de ofertas</i><strong>até 40% OFF</strong><em>Só até sábado</em></div></div><div class="na-cta">Ver catálogo' + ic('arrow') + '</div><p class="na-leg"><b>brisa.moda</b> Coleção nova com preço de liquidação.</p>'],
