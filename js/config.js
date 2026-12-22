@@ -7,7 +7,7 @@ window.SITE = {
   cargo: "Marketing Digital e Soluções de Presença Digital",
 
   // Endereço público do site (sem barra no final). Troque quando tiver domínio próprio.
-  url: "https://gabrielgoncalves.pages.dev",
+  url: "https://gabrielgoncalvesmkt.com.br",
 
   whatsapp: "5562982205026",          // formato internacional, só números
   telefoneVcf: "+5562982205026",      // usado no arquivo de contato (VCF)
