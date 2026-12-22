@@ -1032,3 +1032,27 @@ h2{font-size:clamp(1.7rem,4.6vw,2.7rem);max-width:20ch}
 @media(min-width:861px){.st-prev{left:-10px;top:50%}.st-next{right:-10px;top:50%}}
 
 .hero h1 em{font-weight:800}
+
+/* ===== passo 6: plano sob medida (animado) ===== */
+.step-vis:has(.plan){min-height:0;padding:34px 12px 12px}
+.plan{width:min(280px,100%);background:#fff;border-radius:16px;box-shadow:0 26px 44px -26px rgba(17,19,24,.55);padding:12px 14px 14px;text-align:left}
+.plan-h b{display:block;font-size:.8rem}.plan-h small{font-size:.62rem;color:var(--mute)}
+.plan ul{list-style:none;margin:8px 0 10px;display:grid;gap:5px}
+.plan li{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;background:#f6f5f1;font-size:.72rem;font-weight:600}
+.pl-ic{width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.pl-ic .icon{width:13px;height:13px}
+.pl-t{flex:1}
+.pl-tg{position:relative;width:30px;height:17px;border-radius:999px;background:#d6d4cc;flex:none;animation:pl-bg 9s infinite}
+.pl-tg::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);animation:pl-kn 9s infinite}
+.plan li{animation:pl-row 9s infinite}
+.plan li .pl-tg,.plan li .pl-tg::after,.plan li{animation-delay:calc(var(--i) * .9s)}
+@keyframes pl-bg{0%,8%{background:#d6d4cc}16%,88%{background:#1faa59}100%{background:#d6d4cc}}
+@keyframes pl-kn{0%,8%{transform:none}16%,88%{transform:translateX(13px)}100%{transform:none}}
+@keyframes pl-row{0%,8%{background:#f6f5f1}16%,88%{background:#eaf7ef}100%{background:#f6f5f1}}
+.plan-bar{height:7px;border-radius:999px;background:#ecebe5;overflow:hidden}
+.plan-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);animation:pl-bar 9s infinite}
+@keyframes pl-bar{0%{transform:scaleX(0)}55%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.plan-ok{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:.7rem;font-weight:700;color:#188038;opacity:0;animation:pl-ok 9s infinite}
+.plan-ok svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pl-ok{0%,52%{opacity:0;transform:translateY(5px)}62%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.plan *,.plan{animation:none!important}.pl-tg{background:#1faa59}.pl-tg::after{transform:translateX(13px)}.plan-bar i{transform:none}.plan-ok{opacity:1}}

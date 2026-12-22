@@ -276,7 +276,10 @@
           glyph('<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>') + glyph('<path d="M6 3.5h12v17l-6-4.5-6 4.5z"/>') +
           '</div><p class="ax-cap"><b>suaempresaanapolis</b> <span>Oferta por tempo limitado. Fale com a gente</span>… <em>mais</em></p><div class="ax-dots">' + ads.map(function (a, i) { return '<button type="button" aria-label="Anúncio ' + (i + 1) + '"' + (i ? '' : ' class="on"') + '></button>'; }).join('') + '</div></div>';
       })(),
-      tudo: '<div class="bv-tudo"><span>' + ic('star') + 'Avaliações</span><span>' + ic('pin') + 'Perfil</span><span>' + ic('cam') + 'Conteúdo</span><span>' + ic('ads') + 'Anúncios</span><span>' + ic('site') + 'Site</span></div>'
+      tudo: '<div class="plan"><div class="plan-h"><b>Diagnóstico da sua empresa</b><small>análise completa</small></div><ul>' +
+        [['star', 'Avaliações'], ['pin', 'Perfil no Google'], ['cam', 'Fotos e vídeos'], ['ads', 'Anúncios'], ['site', 'Site e catálogo']].map(function (x, i) {
+          return '<li style="--i:' + i + '"><span class="pl-ic">' + ic(x[0]) + '</span><span class="pl-t">' + x[1] + '</span><i class="pl-tg"></i></li>';
+        }).join('') + '</ul><div class="plan-f"><div class="plan-bar"><i></i></div><div class="plan-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plano sob medida pronto</div></div></div>'
     };
     $$('.step-vis').forEach(function (el) {
       var tipos = el.getAttribute('data-tipo').split(','), real = false, html = '';
